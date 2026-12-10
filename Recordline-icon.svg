@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Recordline: two audio tracks and a recording playhead</title>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#284C65"/><stop offset=".55" stop-color="#162E46"/><stop offset="1" stop-color="#101C31"/>
+    </linearGradient>
+  </defs>
+  <rect x="88" y="88" width="848" height="848" rx="192" fill="url(#tile)"/>
+  <rect x="89.5" y="89.5" width="845" height="845" rx="191" fill="none" stroke="#FFF" stroke-opacity=".16" stroke-width="3"/>
+  <g fill="none" stroke-linecap="round" stroke-width="32">
+    <path stroke="#F3FAFF" d="M222 397v18 M278 379v54 M334 344v124 M390 309v194 M446 364v84 M502 386v40 M614 372v68 M670 332v148 M726 358v96 M782 391v30"/>
+    <path stroke="#63E5C5" d="M222 611v18 M278 586v68 M334 599v42 M390 568v104 M446 531v178 M502 577v86 M614 604v32 M670 568v104 M726 545v150 M782 598v44"/>
+  </g>
+  <path stroke="#FF786D" stroke-width="18" stroke-linecap="round" d="M558 274v470"/>
+  <circle cx="558" cy="267" r="31" fill="#FF786D"/>
+</svg>
