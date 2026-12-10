@@ -9,7 +9,7 @@ BRIDGE := -import-objc-header Native/AEC3.h -Lbuild/native -lRecordlineAEC
 SPEECH_SDK := build/deps/FluidAudio-0.18.5
 SPEECH := build/speech-package/release/RecordlineSpeech
 
-.PHONY: app open check
+.PHONY: app open check release
 app: $(BIN)
 
 $(NATIVE): Native/AEC3.cpp Native/AEC3.h Native/meson.build Native/build.sh
@@ -58,3 +58,11 @@ open: app
 check: app
 	xcrun swiftc $(FLAGS) $(BRIDGE) -Xlinker -rpath -Xlinker @executable_path/native Sources/Take.swift Sources/Levels.swift Sources/VoiceMicrophone.swift Sources/WebRTCEcho.swift Tests/TakeCheck.swift Tests/EchoCheck.swift -o build/take-check
 	build/take-check
+
+release: app
+	rm -rf build/release && mkdir -p build/release
+	ditto $(APP) build/release/Recordline.app
+	strip -S -x build/release/Recordline.app/Contents/MacOS/Recordline build/release/Recordline.app/Contents/Helpers/RecordlineSpeech
+	codesign --force --sign - build/release/Recordline.app/Contents/Helpers/RecordlineSpeech
+	codesign --force --sign - --identifier local.recordline.app build/release/Recordline.app
+	ditto -c -k --norsrc --noextattr --noqtn --keepParent build/release/Recordline.app build/release/Recordline.zip
